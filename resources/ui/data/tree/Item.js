@@ -80,7 +80,7 @@
 			res = [];
 
 		for ( let i = 0; i < $children.length; i++ ) {
-			const name = $( $children[ 0 ] ).data( 'name' );
+			const name = $( $children[ i ] ).data( 'name' );
 			if ( this.tree.flat.hasOwnProperty( name ) ) {
 				res.push( this.tree.flat[ name ] );
 			}
