@@ -205,6 +205,29 @@ OOJSPlus.ui.data.grid.ExternalFilter.prototype.addFilterItems = function ( filte
 };
 
 /**
+ * Offer only the filters for the given fields in the filter picker.
+ * An active filter on a field that is no longer offered gets removed,
+ * so the data is not filtered by something the user cannot see.
+ *
+ * @param {string[]} fields
+ */
+OOJSPlus.ui.data.grid.ExternalFilter.prototype.setAvailableFilters = function ( fields ) {
+	if ( !this.filterSelector ) {
+		return;
+	}
+	let anyAvailable = false;
+	Object.entries( this.filterSelector.optionInstances ).forEach( ( [ key, option ] ) => {
+		const available = fields.includes( key );
+		option.toggle( available );
+		anyAvailable = anyAvailable || available;
+		if ( !available && this.activeFilterKeys.has( key ) ) {
+			this.filterItems[ key ].clear();
+		}
+	} );
+	this.filterSelector.toggle( anyAvailable );
+};
+
+/**
  * Called from the grid itself when dataset changes, in order to announce current filters
  */
 OOJSPlus.ui.data.grid.ExternalFilter.prototype.adjustFilterAnnouncement = function () {

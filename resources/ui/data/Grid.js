@@ -19,6 +19,7 @@
 	 * filtering: { // optional
 	 *  showQueryField: true|false, // Default to true
 	 *  queryPlaceholder: 'Search...', // Placeholder for the query field
+	 *  visibleColumnsOnly: true|false, // Offer filters only for visible columns. Default to false
 	 * stateId: {string}, // Id of the state to use for saving the grid state
 	 * }
 	 * filtering: null // no filter toolbar at all
@@ -80,10 +81,12 @@
 
 		this.selectedRows = [];
 		this.noFilter = false;
+		this.filterVisibleColumnsOnly = false;
 		if ( Object.keys( cfg ).includes( 'filtering' ) && cfg.filtering === null ) {
 			this.noFilter = true;
 		} else {
 			cfg.filtering = cfg.filtering || {};
+			this.filterVisibleColumnsOnly = cfg.filtering.visibleColumnsOnly || false;
 			this.externalFilterConfig = {
 				store: this.store,
 				showQueryField: cfg.filtering.showQueryField || false,
@@ -394,6 +397,9 @@
 				continue;
 			}
 			this.doSetColumnVisibility( field, visible.includes( field ) );
+		}
+		if ( this.externalFilter && this.filterVisibleColumnsOnly ) {
+			this.externalFilter.setAvailableFilters( visible );
 		}
 		this.emit( 'stateChange', { columns: this.visibleColumns } );
 	};
@@ -853,6 +859,9 @@
 					}
 				}
 			} );
+			if ( this.filterVisibleColumnsOnly ) {
+				this.externalFilter.setAvailableFilters( this.visibleColumns.concat( this.alwaysVisibleColumns ) );
+			}
 			this.$filterWidgetCnt.append( this.externalFilter.$element );
 		}
 	};

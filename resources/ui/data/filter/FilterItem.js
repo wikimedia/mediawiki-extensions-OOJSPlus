@@ -43,14 +43,7 @@ OOJSPlus.ui.data.filter.FilterItem = function ( cfg ) {
 			mw.message( 'oojsplus-data-grid-filter-close' ).text()
 	} );
 	this.removeButton.connect( this, {
-		click: function () {
-			this.updateLabel( null );
-			this.filter.clearValues();
-			this.popupButton.getPopup().toggle( false );
-			if ( !this.filter.retainOnClear ) {
-				this.emit( 'clear', this.key );
-			}
-		}
+		click: 'clear'
 	} );
 	this.filter.setOverlay( cfg.$overlay );
 
@@ -86,6 +79,18 @@ OOJSPlus.ui.data.filter.FilterItem.prototype.updateLabel = function ( value ) {
 		this.popupButton.setLabel( value );
 	} else {
 		this.popupButton.setLabel( this.keyLabel );
+	}
+};
+
+/**
+ * Clear the filter value and let the owner remove this item
+ */
+OOJSPlus.ui.data.filter.FilterItem.prototype.clear = function () {
+	this.updateLabel( null );
+	this.filter.clearValues();
+	this.popupButton.getPopup().toggle( false );
+	if ( !this.filter.retainOnClear ) {
+		this.emit( 'clear', this.key );
 	}
 };
 
