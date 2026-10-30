@@ -12,7 +12,6 @@
 		this.localStorageKey = cfg.localStorageKey || 'navigation-tree';
 		this.stateful = cfg.stateful || false;
 		this.maxLevel = cfg.hasOwnProperty( 'maxLevel' ) ? cfg.maxLevel : 9;
-		this.itemActions = cfg.itemActions || [];
 
 		OOJSPlus.ui.data.NavigationTree.super.call( this, cfg );
 
@@ -111,48 +110,6 @@
 			} );
 		} else {
 			$( $element ).show();
-		}
-	};
-
-	OOJSPlus.ui.data.NavigationTree.prototype.getItemActions = function () {
-		return this.itemActions;
-	};
-
-	OOJSPlus.ui.data.NavigationTree.prototype.setItemActions = function ( actions ) {
-		this.itemActions = Array.isArray( actions ) ? actions : [];
-		this.refreshItemActions();
-	};
-
-	OOJSPlus.ui.data.NavigationTree.prototype.addItemAction = function ( action ) {
-		if ( !action ) {
-			return;
-		}
-		this.itemActions.push( action );
-		this.refreshItemActions();
-	};
-
-	OOJSPlus.ui.data.NavigationTree.prototype.removeItemAction = function ( actionName ) {
-		this.itemActions = this.itemActions.filter( ( action ) => {
-			if ( !action ) {
-				return false;
-			}
-			if ( action === actionName ) {
-				return false;
-			}
-			if ( typeof action.getName === 'function' ) {
-				return action.getName() !== actionName;
-			}
-			return true;
-		} );
-		this.refreshItemActions();
-	};
-
-	OOJSPlus.ui.data.NavigationTree.prototype.refreshItemActions = function () {
-		for ( const name in this.flat ) {
-			if ( !this.flat.hasOwnProperty( name ) ) {
-				continue;
-			}
-			this.flat[ name ].renderItemActions();
 		}
 	};
 
