@@ -51,6 +51,40 @@
 		this.$element.addClass( 'oojs-ui-data-tree-item' );
 		this.$element.attr( 'data-name', this.getName() );
 		this.$element.append( this.$wrapper );
+		this.renderItemActions();
+	};
+
+	/**
+	 * Renders optional row actions supplied by the owning tree.
+	 */
+	OOJSPlus.ui.data.tree.Item.prototype.renderItemActions = function () {
+		const actions = this.tree.getItemActions();
+		if ( this.$actionContainer ) {
+			this.$actionContainer.remove();
+			this.$actionContainer = null;
+		}
+
+		if ( actions.length === 0 ) {
+			return;
+		}
+
+		this.$actionContainer = $( '<div>' ).addClass( 'oojsplus-data-tree-item-actions' );
+		for ( let i = 0; i < actions.length; i++ ) {
+			const action = actions[ i ];
+			const button = action.createButton( this );
+
+			if ( !button ) {
+				continue;
+			}
+			this.$actionContainer.append( button.$element );
+		}
+
+		if ( this.$actionContainer.children().length > 0 ) {
+			this.$wrapper.append( this.$actionContainer );
+		} else {
+			this.$actionContainer.remove();
+			this.$actionContainer = null;
+		}
 	};
 
 	OOJSPlus.ui.data.tree.Item.prototype.setLevel = function ( level ) {

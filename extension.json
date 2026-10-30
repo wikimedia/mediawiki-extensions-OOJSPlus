@@ -32,6 +32,12 @@
 	"TestAutoloadNamespaces": {
 		"OOJSPlus\\Tests\\": "tests/phpunit/"
 	},
+	"QUnitTestModule": {
+		"localBasePath": "tests/qunit",
+		"remoteExtPath": "OOJSPlus/tests/qunit",
+		"scripts": [ "TreeActions.test.js" ],
+		"dependencies": [ "ext.oOJSPlus.data" ]
+	},
 	"ResourceModules": {
 		"ext.oOJSPlus": {
 			"scripts": [

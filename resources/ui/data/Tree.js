@@ -3,6 +3,7 @@
 		OOJSPlus.ui.data.Tree.parent.call( this, cfg );
 
 		this.fixed = cfg.fixed || false;
+		this.itemActions = cfg.itemActions || [];
 		this.data = cfg.data || [];
 		this.labelledby = cfg.labelledby || '';
 		this.id = cfg.id || 'oojsplus-data-tree';
@@ -42,6 +43,48 @@
 	OO.inheritClass( OOJSPlus.ui.data.Tree, OO.ui.Widget );
 
 	OOJSPlus.ui.data.Tree.static.tagName = 'div';
+
+	OOJSPlus.ui.data.Tree.prototype.getItemActions = function () {
+		return this.itemActions;
+	};
+
+	OOJSPlus.ui.data.Tree.prototype.setItemActions = function ( actions ) {
+		this.itemActions = Array.isArray( actions ) ? actions : [];
+		this.refreshItemActions();
+	};
+
+	OOJSPlus.ui.data.Tree.prototype.addItemAction = function ( action ) {
+		if ( !action ) {
+			return;
+		}
+		this.itemActions.push( action );
+		this.refreshItemActions();
+	};
+
+	OOJSPlus.ui.data.Tree.prototype.removeItemAction = function ( actionName ) {
+		this.itemActions = this.itemActions.filter( ( action ) => {
+			if ( !action ) {
+				return false;
+			}
+			if ( action === actionName ) {
+				return false;
+			}
+			if ( typeof action.getName === 'function' ) {
+				return action.getName() !== actionName;
+			}
+			return true;
+		} );
+		this.refreshItemActions();
+	};
+
+	OOJSPlus.ui.data.Tree.prototype.refreshItemActions = function () {
+		for ( const name in this.flat ) {
+			if ( !this.flat.hasOwnProperty( name ) ) {
+				continue;
+			}
+			this.flat[ name ].renderItemActions();
+		}
+	};
 
 	/**
 	 * Build structure from data

@@ -45,36 +45,6 @@
 		}
 	};
 
-	OOJSPlus.ui.data.tree.NavigationTreeItem.prototype.renderItemActions = function () {
-		const actions = this.tree.getItemActions();
-		if ( this.$actionContainer ) {
-			this.$actionContainer.remove();
-			this.$actionContainer = null;
-		}
-
-		if ( actions.length === 0 ) {
-			return;
-		}
-
-		this.$actionContainer = $( '<div>' ).addClass( 'oojsplus-data-tree-item-actions' );
-		for ( let i = 0; i < actions.length; i++ ) {
-			const action = actions[ i ];
-			const button = action.createButton( this );
-
-			if ( !button ) {
-				continue;
-			}
-			this.$actionContainer.append( button.$element );
-		}
-
-		if ( this.$actionContainer.children().length > 0 ) {
-			this.$wrapper.append( this.$actionContainer );
-		} else {
-			this.$actionContainer.remove();
-			this.$actionContainer = null;
-		}
-	};
-
 	OOJSPlus.ui.data.tree.NavigationTreeItem.prototype.onExpanderClick = function () {
 		const expandedItems = localStorage.getItem( 'expanded-navigation-tree' );
 		const key = this.tree.localStorageKey;
