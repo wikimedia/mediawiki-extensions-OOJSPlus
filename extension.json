@@ -35,7 +35,7 @@
 	"QUnitTestModule": {
 		"localBasePath": "tests/qunit",
 		"remoteExtPath": "OOJSPlus/tests/qunit",
-		"scripts": [ "TreeActions.test.js" ],
+		"scripts": [ "TreeActions.test.js", "TreePointerInteraction.test.js" ],
 		"dependencies": [ "ext.oOJSPlus.data" ]
 	},
 	"ResourceModules": {
@@ -226,6 +226,7 @@
 				"ui/data/grid/ExternalFilter.js",
 				"ui/data/grid/Toolbar.js",
 				"ui/data/tree/Item.js",
+				"ui/data/tree/PointerInteraction.js",
 				"ui/data/Tree.js",
 				"ui/data/StoreTree.js",
 				"ui/data/store/NavigationTreeStore.js",

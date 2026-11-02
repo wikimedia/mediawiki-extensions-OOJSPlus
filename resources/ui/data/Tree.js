@@ -1,5 +1,8 @@
 ( function ( mw, $ ) {
 	OOJSPlus.ui.data.Tree = function ( cfg ) {
+		if ( cfg.pointerInteraction && !cfg.fixed ) {
+			throw new Error( 'Pointer interaction requires a fixed tree' );
+		}
 		OOJSPlus.ui.data.Tree.parent.call( this, cfg );
 
 		this.fixed = cfg.fixed || false;
@@ -13,6 +16,7 @@
 		this.$itemsContainer = new $( '<div>' ).addClass( 'oojsplus-data-tree-items' );
 		this.expanded = true;
 		this.$containTo = false;
+		this.pointerInteraction = null;
 
 		if ( $( document ).find( '#oojsplus-skeleton-cnt' ) ) {
 			$( '#oojsplus-skeleton-cnt' ).empty();
@@ -37,6 +41,11 @@
 		this.$element.addClass( 'oojsplus-data-treeWidget' );
 		if ( this.fixed ) {
 			this.$element.addClass( 'static-tree' );
+		}
+		if ( cfg.pointerInteraction ) {
+			this.pointerInteraction = new OOJSPlus.ui.data.tree.PointerInteraction(
+				this, cfg.pointerInteraction
+			);
 		}
 	};
 
@@ -83,6 +92,36 @@
 				continue;
 			}
 			this.flat[ name ].renderItemActions();
+		}
+	};
+
+	OOJSPlus.ui.data.Tree.prototype.setData = function ( data, itemActions ) {
+		if ( Array.isArray( itemActions ) ) {
+			this.itemActions = itemActions;
+		}
+		const container = this.pointerInteraction ?
+			this.pointerInteraction.scrollContainer : null;
+		const scrollTop = container === window ? window.scrollY :
+			container ? container.scrollTop : null;
+		this.data = data;
+		this.flat = {};
+		this.draw( this.build( this.data ), this.labelledby );
+		if ( scrollTop !== null ) {
+			if ( container === window ) {
+				window.scrollTo( window.scrollX, scrollTop );
+			} else {
+				container.scrollTop = scrollTop;
+			}
+		}
+		if ( this.pointerInteraction ) {
+			this.pointerInteraction.refresh();
+		}
+	};
+
+	OOJSPlus.ui.data.Tree.prototype.disposePointerInteraction = function () {
+		if ( this.pointerInteraction ) {
+			this.pointerInteraction.dispose();
+			this.pointerInteraction = null;
 		}
 	};
 
