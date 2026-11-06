@@ -626,6 +626,69 @@
 		return columnOrder;
 	};
 
+	/**
+	 * Get columns that are currently shown to the user, in the current order,
+	 * excluding columns that are not exportable (eg. actions)
+	 *
+	 * @return {Array} Field names
+	 */
+	OOJSPlus.ui.data.GridWidget.prototype.getExportColumns = function () {
+		const visible = this.visibleColumns.concat( this.alwaysVisibleColumns );
+		return this.getCurrentColumnOrder().filter( ( field ) => {
+			const column = this.columns[ field ];
+			if ( !column || !visible.includes( field ) ) {
+				return false;
+			}
+			return typeof column.isExportable !== 'function' || column.isExportable();
+		} );
+	};
+
+	/**
+	 * Build an HTML table of all rows matching the current filters and query, in the
+	 * current sort order and regardless of pagination, with only the visible columns,
+	 * in their current order
+	 *
+	 * Can be used as `provideExportData` callback
+	 *
+	 * @return {jQuery.Promise} Resolves with HTML string of the table
+	 */
+	OOJSPlus.ui.data.GridWidget.prototype.getExportData = function () {
+		return this.store.loadAll( 50 ).then( ( data ) => this.buildExportTable(
+			Object.values( data ).filter( ( item ) => this.schemaFits( item ) )
+		) );
+	};
+
+	/**
+	 * @param {Array} items
+	 * @return {string} HTML of the table
+	 */
+	OOJSPlus.ui.data.GridWidget.prototype.buildExportTable = function ( items ) {
+		const fields = this.getExportColumns();
+		const $headerRow = $( '<tr>' );
+		for ( let i = 0; i < fields.length; i++ ) {
+			const column = this.columns[ fields[ i ] ];
+			$headerRow.append( $( '<th>' ).text( column.headerText || fields[ i ] ) );
+		}
+
+		const $tbody = $( '<tbody>' );
+		for ( let i = 0; i < items.length; i++ ) {
+			const item = items[ i ];
+			const $row = $( '<tr>' );
+			for ( let j = 0; j < fields.length; j++ ) {
+				const column = this.columns[ fields[ j ] ];
+				let value = '';
+				if ( typeof column.getExportValue === 'function' ) {
+					value = column.getExportValue( item[ fields[ j ] ], item );
+				}
+				$row.append( $( '<td>' ).text( value ) );
+			}
+			$tbody.append( $row );
+		}
+
+		const $table = $( '<table>' ).append( $( '<thead>' ).append( $headerRow ), $tbody );
+		return $( '<div>' ).append( $table ).html();
+	};
+
 	OOJSPlus.ui.data.GridWidget.prototype.announceCount = function () {
 		const count = this.store.getTotal();
 		const countMsg = mw.message( 'oojsplus-data-grid-filter-update-results', count ).text();
