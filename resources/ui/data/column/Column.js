@@ -21,6 +21,10 @@
 	 * urlProperty: {string}, // Only for type "url", data key that holds the URL
 	 * onlyShowTrue: true | false, // Only for type "boolean", if true, only show true values, show nothing for false
 	 * hidden: true|false, // Hide by default. Default to `false`
+	 * exportValue: function ( value, row ) {
+	 * // Plain-text value used when exporting. Defaults to the plain text of the displayed value
+	 * //return {string} | {Array} | {OO.ui.Widget} | {OO.ui.HtmlSnippet}
+	 * },
 	 *
 	 * }
 	 *
@@ -46,6 +50,7 @@
 
 		this.valueParser = cfg.valueParser || null;
 		this.display = cfg.display || null;
+		this.exportValue = cfg.exportValue || null;
 
 		if ( this.sticky && !this.width ) {
 			throw new Error( 'Sticky columns must have a width set' );
@@ -147,6 +152,80 @@
 			return this.valueParser.call( this, value, row, this.id ); // eslint-disable-line no-useless-call
 		}
 		return value;
+	};
+
+	/**
+	 * @return {boolean}
+	 */
+	OOJSPlus.ui.data.column.Column.prototype.isExportable = function () {
+		return true;
+	};
+
+	/**
+	 * Get plain-text value of the cell, to be used in exports
+	 *
+	 * @param {any} value
+	 * @param {Object} row
+	 * @return {string}
+	 */
+	OOJSPlus.ui.data.column.Column.prototype.getExportValue = function ( value, row ) {
+		row = row || {};
+		if ( typeof this.exportValue === 'function' ) {
+			return this.toPlainText( this.exportValue.call( this, value, row, this.id ) ); // eslint-disable-line no-useless-call
+		}
+		return this.toPlainText( this.getDisplayText( value, row ) );
+	};
+
+	/**
+	 * @param {any} value
+	 * @return {string}
+	 */
+	OOJSPlus.ui.data.column.Column.prototype.toPlainText = function ( value ) {
+		if ( value === null || value === undefined ) {
+			return '';
+		}
+		if ( Array.isArray( value ) ) {
+			return value.map( ( item ) => this.toPlainText( item ) )
+				.filter( ( item ) => item !== '' )
+				.join( ', ' );
+		}
+		if ( value instanceof OO.ui.HtmlSnippet ) {
+			value = value.toString();
+			if ( typeof value === 'string' ) {
+				return this.htmlToPlainText( value );
+			}
+		}
+		if ( value instanceof OO.ui.Element ) {
+			value = value.$element;
+		}
+		if ( value instanceof $ || value instanceof HTMLElement ) {
+			return this.elementToPlainText( $( value ) );
+		}
+		return String( value ).trim();
+	};
+
+	/**
+	 * @param {string} html
+	 * @return {string}
+	 */
+	OOJSPlus.ui.data.column.Column.prototype.htmlToPlainText = function ( html ) {
+		// DOMParser does not execute scripts or load resources
+		const doc = new DOMParser().parseFromString( html, 'text/html' );
+		return this.elementToPlainText( $( doc.body ) );
+	};
+
+	/**
+	 * @param {jQuery} $element
+	 * @return {string}
+	 */
+	OOJSPlus.ui.data.column.Column.prototype.elementToPlainText = function ( $element ) {
+		const $items = $element.find( 'li' );
+		if ( $items.length > 0 ) {
+			return $items.map( ( i, item ) => $( item ).text().trim() ).get()
+				.filter( ( item ) => item !== '' )
+				.join( ', ' );
+		}
+		return $element.text().trim();
 	};
 
 	OOJSPlus.ui.data.column.Column.prototype.setFilter = function ( value ) {
