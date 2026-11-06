@@ -276,3 +276,39 @@ OOJSPlus.ui.data.store.Store.prototype.setLimit = function ( limit ) {
 	this.offset = 0;
 	this.limit = limit;
 };
+
+/**
+ * @return {Object} Properties that loading changes, to be passed to `restoreLoadState`
+ */
+OOJSPlus.ui.data.store.Store.prototype.getLoadState = function () {
+	return {
+		data: this.data,
+		limit: this.limit,
+		offset: this.offset,
+		suppressEvents: this.suppressEvents
+	};
+};
+
+/**
+ * @param {Object} state As returned by `getLoadState`
+ */
+OOJSPlus.ui.data.store.Store.prototype.restoreLoadState = function ( state ) {
+	Object.assign( this, state );
+};
+
+/**
+ * Load all records matching the current filters, query and sorting, ignoring pagination.
+ * Emits no events and leaves the data and paging state of this store as they were
+ *
+ * @return {jQuery.Promise} Resolves with records, indexed in sort order
+ */
+OOJSPlus.ui.data.store.Store.prototype.loadAll = function () {
+	const state = this.getLoadState();
+
+	this.suppressEvents = true;
+	this.data = {};
+	this.limit = Infinity;
+	this.offset = 0;
+
+	return this.load().always( () => this.restoreLoadState( state ) );
+};

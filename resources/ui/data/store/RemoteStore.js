@@ -115,31 +115,34 @@ OOJSPlus.ui.data.store.RemoteStore.prototype.getTotal = function () {
 	return this.total;
 };
 
-OOJSPlus.ui.data.store.RemoteStore.prototype.loadAll = function ( chunk ) {
-	chunk = chunk || 50;
+OOJSPlus.ui.data.store.RemoteStore.prototype.getLoadState = function () {
+	return Object.assign( OOJSPlus.ui.data.store.RemoteStore.parent.prototype.getLoadState.call( this ), {
+		continue: this.continue,
+		nextContinue: this.nextContinue,
+		total: this.total,
+		totalApproximated: this.totalApproximated,
+		queryId: this.queryId
+	} );
+};
 
-	const oldLimit = this.limit;
-	const oldOffset = this.offset;
-	const oldContinue = this.continue || null;
+/**
+ * Load all records matching the current filters, query and sorting, ignoring pagination.
+ * Emits no events and leaves the data and paging state of this store as they were
+ *
+ * @param {number} [chunk] Number of records to request at once. Default: 50
+ * @return {jQuery.Promise} Resolves with records, indexed in sort order
+ */
+OOJSPlus.ui.data.store.RemoteStore.prototype.loadAll = function ( chunk ) {
+	const state = this.getLoadState();
 
 	this.suppressEvents = true;
-	this.limit = chunk;
+	this.data = {};
+	this.limit = chunk || 50;
 	this.offset = 0;
 	this.continue = [];
 
-	const dfd = $.Deferred();
 	// Load recursively until all data is loaded
-	this.loadRecursively( dfd ).done( ( data ) => {
-		this.limit = oldLimit;
-		this.offset = oldOffset;
-		this.continue = oldContinue;
-		this.suppressEvents = false;
-		dfd.resolve( data );
-	} ).fail( () => {
-		this.suppressEvents = false;
-	} );
-
-	return dfd.promise();
+	return this.loadRecursively( $.Deferred() ).always( () => this.restoreLoadState( state ) );
 };
 
 OOJSPlus.ui.data.store.RemoteStore.prototype.loadRecursively = function ( dfd, prevLength ) {
