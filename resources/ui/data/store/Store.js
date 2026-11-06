@@ -276,3 +276,32 @@ OOJSPlus.ui.data.store.Store.prototype.setLimit = function ( limit ) {
 	this.offset = 0;
 	this.limit = limit;
 };
+
+/**
+ * Create a copy of this store with the same configuration, filters, query and sorting,
+ * but with its own data and paging state and without listeners.
+ * Loading the copy does not affect this store or any grid connected to it
+ *
+ * @return {OOJSPlus.ui.data.store.Store}
+ */
+OOJSPlus.ui.data.store.Store.prototype.createDetachedCopy = function () {
+	const copy = Object.create( this );
+	OO.EventEmitter.call( copy );
+	copy.data = {};
+	copy.offset = 0;
+	copy.filters = Object.assign( {}, this.filters );
+	copy.sorters = Object.assign( {}, this.sorters );
+	return copy;
+};
+
+/**
+ * Load all records matching the current filters, query and sorting, ignoring pagination.
+ * Does not change the state of this store
+ *
+ * @return {jQuery.Promise} Resolves with records, indexed in sort order
+ */
+OOJSPlus.ui.data.store.Store.prototype.loadAllMatching = function () {
+	const copy = this.createDetachedCopy();
+	copy.limit = Infinity;
+	return copy.load();
+};

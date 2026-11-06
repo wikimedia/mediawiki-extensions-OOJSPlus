@@ -178,3 +178,18 @@ OOJSPlus.ui.data.store.RemoteStore.prototype.setLimit = function ( limit ) {
 	this.continue = null;
 	OOJSPlus.ui.data.store.RemoteStore.parent.prototype.setLimit.call( this, limit );
 };
+
+OOJSPlus.ui.data.store.RemoteStore.prototype.createDetachedCopy = function () {
+	const copy = OOJSPlus.ui.data.store.RemoteStore.parent.prototype.createDetachedCopy.call( this );
+	// Requests of the copy must not abort, or be aborted by, those of the original store
+	copy.api = new mw.Api();
+	copy.request = null;
+	copy.continue = null;
+	copy.nextContinue = null;
+	copy.queryId = null;
+	return copy;
+};
+
+OOJSPlus.ui.data.store.RemoteStore.prototype.loadAllMatching = function () {
+	return this.createDetachedCopy().loadAll( 500 );
+};
