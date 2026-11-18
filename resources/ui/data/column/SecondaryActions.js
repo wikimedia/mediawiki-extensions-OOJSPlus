@@ -41,6 +41,10 @@ OOJSPlus.ui.data.column.SecondaryActions.prototype.getViewControls = function ( 
 	} );
 	actions = actions.filter( ( action ) => action instanceof OO.ui.MenuOptionWidget );
 
+	if ( actions.length === 0 ) {
+		return '';
+	}
+
 	const button = new OO.ui.ButtonMenuSelectWidget( {
 		icon: this.icon || 'ellipsis',
 		label: this.headerText || '',
