@@ -62,15 +62,21 @@ OOJSPlus.ui.widget.ImageWidget.prototype.createWidget = function () {
 		.attr( 'alt', this.fileName )
 		.attr( 'src', this.fileUrl )
 		.attr( 'width', this.width )
-		.attr( 'height', this.height )
-		.attr( 'tabindex', 0 );
-	$( $image ).on( 'click keypress', ( event ) => {
-		if ( event.type === 'keypress' && event.keyCode !== 13 ) {
-			return;
+		.attr( 'height', this.height );
+	const $button = $( '<a>' ).addClass( 'oojsplus-image-button' )
+		.attr( 'role', 'button' )
+		.attr( 'tabindex', 0 )
+		.append( $image );
+	$( $button ).on( 'click keydown', ( event ) => {
+		if ( event.type === 'keydown' ) {
+			if ( event.which !== OO.ui.Keys.ENTER && event.which !== OO.ui.Keys.SPACE ) {
+				return;
+			}
+			event.preventDefault();
 		}
 		this.emit( 'preview', this.fileName, this.fileUrl );
 	} );
 
-	$( $imageBox ).append( $image );
+	$( $imageBox ).append( $button );
 	this.$element.html( $imageBox );
 };
