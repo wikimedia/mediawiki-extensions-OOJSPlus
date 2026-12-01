@@ -43,5 +43,6 @@
 	"oojsplus-data-grid-collapse-expand": "প্রসারণ",
 	"oojsplus-data-navigation-tree-expander-label": "উপপাতা",
 	"oojsplus-data-tree-expander-label": "উপমেনু",
-	"oojsplus-field-label-query": "অনুসন্ধান..."
+	"oojsplus-field-label-query": "অনুসন্ধান...",
+	"oojsplus-data-grid-filter-clear": "পরিষ্কার"
 }

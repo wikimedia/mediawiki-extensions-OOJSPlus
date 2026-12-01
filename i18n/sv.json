@@ -113,5 +113,6 @@
 	"oojsplus-data-grid-filter-number-operator-eq-label": "Lika med",
 	"oojsplus-data-grid-filter-number-operator-gt-label": "Större än",
 	"oojsplus-data-grid-filter-number-operator-lt-label": "Mindre än",
-	"oojsplus-data-grid-toolbar-show-widgets-label": "Visa kolumner"
+	"oojsplus-data-grid-toolbar-show-widgets-label": "Visa kolumner",
+	"oojsplus-data-grid-filter-clear": "Rensa"
 }

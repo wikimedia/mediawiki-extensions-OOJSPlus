@@ -56,5 +56,6 @@
 	"oojsplus-data-grid-toolbar-settings-columns-label": "اعمدة",
 	"oojsplus-data-grid-grouper-no-group": "(لا مجموعة)",
 	"oojsplus-dialog-action-back": "رجوع",
-	"oojsplus-field-label-query": "بحث..."
+	"oojsplus-field-label-query": "بحث...",
+	"oojsplus-data-grid-filter-clear": "مسح"
 }

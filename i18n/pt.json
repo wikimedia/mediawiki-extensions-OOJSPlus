@@ -39,5 +39,6 @@
 	"oojsplus-data-grid-filter-label": "Filtrar",
 	"oojsplus-data-paginator-next": "Página seguinte",
 	"oojsplus-data-paginator-previous": "Página anterior",
-	"oojsplus-data-grid-toolbar-reload-label": "Recarregar"
+	"oojsplus-data-grid-toolbar-reload-label": "Recarregar",
+	"oojsplus-data-grid-filter-clear": "Limpar"
 }

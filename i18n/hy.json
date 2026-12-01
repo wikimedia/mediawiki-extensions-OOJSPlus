@@ -28,5 +28,6 @@
 	"oojsplus-group-widget-type-label": "Խումբ",
 	"oojsplus-usergroupmultiselect-group-tag-type-group": "Խումբ",
 	"oojsplus-usergroupmultiselect-user-section-label": "Մասնակիցներ",
-	"oojsplus-usergroupmultiselect-group-section-label": "Խմբեր"
+	"oojsplus-usergroupmultiselect-group-section-label": "Խմբեր",
+	"oojsplus-data-grid-filter-clear": "Մաքրել"
 }

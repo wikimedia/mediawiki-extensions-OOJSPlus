@@ -42,5 +42,6 @@
 	"oojsplus-formelement-type-date-picker": "Datos rinkiklis",
 	"oojsplus-data-tree-item-remove-confirm-label": "Pašalinti elementą „$1“?",
 	"oojsplus-data-grid-toolbar-settings-columns-label": "Stulpeliai",
-	"oojsplus-data-grid-grouper-no-group": "(nėra grupės)"
+	"oojsplus-data-grid-grouper-no-group": "(nėra grupės)",
+	"oojsplus-data-grid-filter-clear": "Išvalyti"
 }
