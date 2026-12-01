@@ -79,7 +79,10 @@ OOJSPlus.ui.data.filter.Number.prototype.setValue = function ( value ) {
 OOJSPlus.ui.data.filter.Number.prototype.clearValues = function () {
 	this.input.setValue( '' );
 	this.operator = 'eq';
-	this.operatorWidget.dropdownWidget.getMenu().setData( this.operator );
+	this.operatorWidget.operator = this.operator;
+	this.operatorWidget.value = this.operator;
+	this.operatorWidget.dropdownWidget.operator = this.operator;
+	this.operatorWidget.dropdownWidget.getMenu().selectItemByData( this.operator );
 };
 
 OOJSPlus.ui.data.filter.Number.prototype.matches = function ( value ) {
