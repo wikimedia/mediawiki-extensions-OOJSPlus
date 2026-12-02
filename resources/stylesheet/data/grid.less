@@ -62,6 +62,21 @@
 							white-space: break-spaces;
 						}
 					}
+
+					&.user-cell {
+						.oojsplus-user-widget.multi-view-control {
+							width: unset;
+							min-width: unset;
+
+							&::after {
+								content: ',';
+							}
+
+							&:last-of-type::after {
+								content: '';
+							}
+						}
+					}
 				}
 
 				&.row-selected td {

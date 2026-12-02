@@ -16,4 +16,8 @@ OOJSPlus.ui.data.column.Text.prototype.renderCell = function ( value, row ) {
 	return $cell;
 };
 
+OOJSPlus.ui.data.column.Text.prototype.getMultiViewControls = function ( value, row ) {
+	return OOJSPlus.ui.data.column.Text.parent.prototype.getViewControls.call( this, value.join( ', ' ), row );
+};
+
 OOJSPlus.ui.data.registry.columnRegistry.register( 'text', OOJSPlus.ui.data.column.Text );
