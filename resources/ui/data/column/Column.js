@@ -130,11 +130,26 @@
 			// Do not render null cells
 			return;
 		}
+		if ( Array.isArray( value ) ) {
+			const multiViewControl = this.getMultiViewControls( value, row );
+			if ( multiViewControl instanceof OO.ui.Element ) {
+				return multiViewControl.$element;
+			}
+			return multiViewControl;
+		}
 		return this.getViewControls( value, row ).$element;
 	};
 
 	OOJSPlus.ui.data.column.Column.prototype.getViewControls = function ( value, row ) { // eslint-disable-line no-unused-vars
 		return new OOJSPlus.ui.widget.ExpandableLabelWidget( { label: value || '', maxLength: this.maxLabelLength } );
+	};
+
+	OOJSPlus.ui.data.column.Column.prototype.getMultiViewControls = function ( value, row ) {
+		const $cnt = $( '<span>' );
+		for ( let i = 0; i < value.length; i++ ) {
+			$cnt.append( this.getViewControls( value[ i ], row ).$element.addClass( 'multi-view-control' ) );
+		}
+		return $cnt;
 	};
 
 	OOJSPlus.ui.data.column.Column.prototype.getDisplayText = function ( value, row ) {

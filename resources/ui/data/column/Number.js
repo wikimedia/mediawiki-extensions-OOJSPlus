@@ -16,4 +16,8 @@ OOJSPlus.ui.data.column.Number.prototype.getViewControls = function ( value, row
 	return new OOJSPlus.ui.widget.ExpandableLabelWidget( { label: value.toString() || '', maxLength: this.maxLabelLength } );
 };
 
+OOJSPlus.ui.data.column.Number.prototype.getMultiViewControls = function ( value, row ) {
+	return OOJSPlus.ui.data.column.Number.parent.prototype.getViewControls.call( this, value.join( ',' ), row );
+};
+
 OOJSPlus.ui.data.registry.columnRegistry.register( 'number', OOJSPlus.ui.data.column.Number );
