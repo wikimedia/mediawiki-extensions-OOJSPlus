@@ -37,6 +37,7 @@
 	"oojsplus-dialog-action-cancel": "Avbryt",
 	"oojsplus-data-grid-widget-popup-title": "Fler artiklar",
 	"oojsplus-data-grid-filter-label": "Filtrera",
+	"oojsplus-data-grid-filter-clear": "Rensa",
 	"oojsplus-data-paginator-aria-label": "Paginator",
 	"oojsplus-data-paginator-next": "Nästa sida",
 	"oojsplus-data-paginator-previous": "Föregående sida",
@@ -113,6 +114,5 @@
 	"oojsplus-data-grid-filter-number-operator-eq-label": "Lika med",
 	"oojsplus-data-grid-filter-number-operator-gt-label": "Större än",
 	"oojsplus-data-grid-filter-number-operator-lt-label": "Mindre än",
-	"oojsplus-data-grid-toolbar-show-widgets-label": "Visa kolumner",
-	"oojsplus-data-grid-filter-clear": "Rensa"
+	"oojsplus-data-grid-toolbar-show-widgets-label": "Visa kolumner"
 }

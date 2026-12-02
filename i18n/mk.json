@@ -41,6 +41,7 @@
 	"oojsplus-data-grid-widget-popup-title": "Уште предмети",
 	"oojsplus-data-grid-filter-label": "Филтрирај",
 	"oojsplus-data-grid-filter-close": "Затвори",
+	"oojsplus-data-grid-filter-clear": "Исчисти",
 	"oojsplus-data-paginator-aria-label": "Пагинатор",
 	"oojsplus-data-paginator-next": "Следна страница",
 	"oojsplus-data-paginator-previous": "Претходна страница",
@@ -138,6 +139,5 @@
 	"oojsplus-data-gridwidget-header-checkbox-title": "Избери/поништи ги сите редови на оваа страница",
 	"oojsplus-data-grid-column-boolean-checked-aria-label": "Да",
 	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "Не",
-	"oojsplus-date-input-placeholder": "Не е избран датум",
-	"oojsplus-data-grid-filter-clear": "Исчисти"
+	"oojsplus-date-input-placeholder": "Не е избран датум"
 }

@@ -11,6 +11,7 @@
 	"oojsplus-dialog-action-add": "Ավելացնել",
 	"oojsplus-dialog-action-cancel": "Չեղարկել",
 	"oojsplus-data-grid-filter-label": "Զտիչ",
+	"oojsplus-data-grid-filter-clear": "Մաքրել",
 	"oojsplus-data-paginator-first": "Առաջին էջ",
 	"oojsplus-data-grid-toolbar-reload-label": "Վերբեռնել",
 	"oojsplus-data-paginator-page-number-button-title": "Էջ $1",
@@ -28,6 +29,5 @@
 	"oojsplus-group-widget-type-label": "Խումբ",
 	"oojsplus-usergroupmultiselect-group-tag-type-group": "Խումբ",
 	"oojsplus-usergroupmultiselect-user-section-label": "Մասնակիցներ",
-	"oojsplus-usergroupmultiselect-group-section-label": "Խմբեր",
-	"oojsplus-data-grid-filter-clear": "Մաքրել"
+	"oojsplus-usergroupmultiselect-group-section-label": "Խմբեր"
 }

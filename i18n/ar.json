@@ -42,6 +42,7 @@
 	"oojsplus-dialog-action-cancel": "إلغاء",
 	"oojsplus-data-grid-widget-popup-title": "المزيد من العناصر",
 	"oojsplus-data-grid-filter-label": "مرشح",
+	"oojsplus-data-grid-filter-clear": "مسح",
 	"oojsplus-data-paginator-next": "الصفحة التالية",
 	"oojsplus-data-paginator-previous": "الصفحة السابقة",
 	"oojsplus-data-grid-toolbar-reload-label": "إعادة تحميل",
@@ -56,6 +57,5 @@
 	"oojsplus-data-grid-toolbar-settings-columns-label": "اعمدة",
 	"oojsplus-data-grid-grouper-no-group": "(لا مجموعة)",
 	"oojsplus-dialog-action-back": "رجوع",
-	"oojsplus-field-label-query": "بحث...",
-	"oojsplus-data-grid-filter-clear": "مسح"
+	"oojsplus-field-label-query": "بحث..."
 }

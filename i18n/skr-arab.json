@@ -9,6 +9,7 @@
 	"oojsplus-color-picker-color-green": "ساوا",
 	"oojsplus-color-picker-color-yellow": "پیلا",
 	"oojsplus-data-tree-item-remove-label": "ہٹاؤ",
+	"oojsplus-data-grid-filter-clear": "صاف",
 	"oojsplus-data-paginator-next": "اڳلا ورقہ",
 	"oojsplus-data-paginator-previous": "پچھلا ورقہ",
 	"oojsplus-data-paginator-first": "پہلا ورقہ",
@@ -36,6 +37,5 @@
 	"oojsplus-usergroupmultiselect-group-tag-type-group": "گروپ",
 	"oojsplus-widget-filterbar-search-placeholder-label": "لبھو",
 	"oojsplus-data-grid-column-boolean-checked-aria-label": "جیا",
-	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "کو",
-	"oojsplus-data-grid-filter-clear": "صاف"
+	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "کو"
 }

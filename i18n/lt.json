@@ -30,6 +30,7 @@
 	"oojsplus-dialog-action-cancel": "Atšaukti",
 	"oojsplus-data-grid-widget-popup-title": "Daugiau elementų",
 	"oojsplus-data-grid-filter-label": "Filtras",
+	"oojsplus-data-grid-filter-clear": "Išvalyti",
 	"oojsplus-data-paginator-next": "Kitas puslapis",
 	"oojsplus-data-paginator-previous": "Ankstesnis puslapis",
 	"oojsplus-data-grid-toolbar-reload-label": "Įkelti iš naujo",
@@ -42,6 +43,5 @@
 	"oojsplus-formelement-type-date-picker": "Datos rinkiklis",
 	"oojsplus-data-tree-item-remove-confirm-label": "Pašalinti elementą „$1“?",
 	"oojsplus-data-grid-toolbar-settings-columns-label": "Stulpeliai",
-	"oojsplus-data-grid-grouper-no-group": "(nėra grupės)",
-	"oojsplus-data-grid-filter-clear": "Išvalyti"
+	"oojsplus-data-grid-grouper-no-group": "(nėra grupės)"
 }

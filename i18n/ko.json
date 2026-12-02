@@ -42,6 +42,7 @@
 	"oojsplus-dialog-action-cancel": "취소",
 	"oojsplus-data-grid-widget-popup-title": "더 많은 항목",
 	"oojsplus-data-grid-filter-label": "필터",
+	"oojsplus-data-grid-filter-clear": "지우기",
 	"oojsplus-data-paginator-aria-label": "쪽 번호 매기기",
 	"oojsplus-data-paginator-next": "다음 페이지",
 	"oojsplus-data-paginator-previous": "이전 페이지",
@@ -136,6 +137,5 @@
 	"oojsplus-data-grid-toolbar-page-size-custom": "{{PLURAL:$1|$1개 행}}",
 	"oojsplus-data-tree-item-more-actions-title": "더 많은 작업",
 	"oojsplus-data-tree-item-more-actions-label": "항목 $1에 대한 더 많은 작업",
-	"oojsplus-data-gridwidget-header-checkbox-title": "이 문서의 모든 행을 선택/선택 해제",
-	"oojsplus-data-grid-filter-clear": "지우기"
+	"oojsplus-data-gridwidget-header-checkbox-title": "이 문서의 모든 행을 선택/선택 해제"
 }
