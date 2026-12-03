@@ -1,8 +1,10 @@
 {
 	"@metadata": {
 		"authors": [
+			"Srf123",
 			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
 		]
 	},
-	"oojsplus-dialog-action-delete": "ಅಳಿಸು"
+	"oojsplus-dialog-action-delete": "ಅಳಿಸು",
+	"oojsplus-dialog-action-done": "ಮುಗಿಯಿತು"
 }
