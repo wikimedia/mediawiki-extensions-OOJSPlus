@@ -6,5 +6,6 @@
 		]
 	},
 	"oojsplus-dialog-action-delete": "ಅಳಿಸು",
-	"oojsplus-dialog-action-done": "ಮುಗಿಯಿತು"
+	"oojsplus-dialog-action-done": "ಮುಗಿಯಿತು",
+	"oojsplus-filter-widget-count-aria-label": "{{PLURAL:$1|ಒಂದು ವಸ್ತನ್ನು|$1 ವಸ್ತುಗಳನ್ನು}} ಒಳಗೊಂಡಿದೆ"
 }
