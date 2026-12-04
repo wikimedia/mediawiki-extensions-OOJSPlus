@@ -340,23 +340,22 @@
 		this.columnsVisibilityWidget.connect( this, {
 			change: 'setColumnsVisibility'
 		} );
+		this.updateColumnsVisibilityOptions();
 
-		const columnsField = new OO.ui.FieldLayout( this.columnsVisibilityWidget,
-			{
-				label: mw.message( 'oojsplus-data-grid-toolbar-show-widgets-label' ).text(),
-				align: 'top'
-			}
-		);
+		const columnsFieldset = new OO.ui.FieldsetLayout( {
+			label: mw.message( 'oojsplus-data-grid-toolbar-show-widgets-label' ).text(),
+			items: [ this.columnsVisibilityWidget ]
+		} );
 
 		return new OO.ui.PopupButtonWidget( {
 			icon: 'settings',
 			classes: [ 'oojsplus-data-gridWidget-column-selector' ],
 			framed: false,
-			label: mw.message( 'oojsplus-data-grid-toolbar-settings-aria-label' ).text(),
+			label: mw.message( 'oojsplus-data-grid-toolbar-column-visibility-label' ).text(),
 			invisibleLabel: true,
 			$overlay: this.$overlay || false,
 			popup: {
-				$content: columnsField.$element,
+				$content: columnsFieldset.$element,
 				padded: true,
 				align: 'backwards',
 				autoFlip: true,
@@ -388,6 +387,7 @@
 
 	OOJSPlus.ui.data.GridWidget.prototype.setColumnsVisibility = function ( visible ) {
 		this.visibleColumns = visible;
+		this.updateColumnsVisibilityOptions();
 		visible = visible.concat( this.alwaysVisibleColumns );
 		for ( const field in this.columns ) {
 			if ( !this.columns.hasOwnProperty( field ) ) {
@@ -396,6 +396,17 @@
 			this.doSetColumnVisibility( field, visible.includes( field ) );
 		}
 		this.emit( 'stateChange', { columns: this.visibleColumns } );
+	};
+
+	OOJSPlus.ui.data.GridWidget.prototype.updateColumnsVisibilityOptions = function () {
+		if ( !this.columnsVisibilityWidget ) {
+			return;
+		}
+		// Last checked column cannot be unchecked
+		const selected = this.columnsVisibilityWidget.getValue();
+		this.columnsVisibilityWidget.checkboxMultiselectWidget.getItems().forEach( ( item ) => {
+			item.setDisabled( selected.length === 1 && selected.includes( item.getData() ) );
+		} );
 	};
 
 	OOJSPlus.ui.data.GridWidget.prototype.doSetColumnVisibility = function ( field, visible ) {
