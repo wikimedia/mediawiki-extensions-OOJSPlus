@@ -9,6 +9,7 @@ OOJSPlus.ui.widget.GroupWidget = function ( cfg ) {
 	this.showRawGroupName = cfg.showRawGroupName || false;
 	this.showTypeLabel = cfg.showTypeLabel === undefined ? true : cfg.showTypeLabel;
 	this.showIcon = cfg.showIcon === undefined ? true : cfg.showIcon;
+	this.showLink = cfg.showLink || false;
 	this.groupTypeLabel = cfg.groupTypeLabel || mw.msg( 'oojsplus-group-widget-type-label' );
 
 	this.$element.addClass( 'oojsplus-group-widget' );
@@ -27,8 +28,16 @@ OOJSPlus.ui.widget.GroupWidget.prototype.render = function () {
 	if ( !this.group._exists ) {
 		this.$element.addClass( 'group-not-found' );
 	}
+	let $container = this.$element;
+	if ( this.showLink && this.group._exists ) {
+		$container = $( '<a>' ).addClass( 'group-link' ).attr( {
+			href: mw.Title.makeTitle( -1, 'ListUsers' ).getUrl( { group: this.group.group_name } ),
+			title: mw.msg( 'oojsplus-group-widget-link-title', this.getDisplayName() )
+		} );
+		this.$element.append( $container );
+	}
 	if ( this.showIcon ) {
-		this.$element.append(
+		$container.append(
 			new OO.ui.IconWidget( {
 				icon: 'userGroup'
 			} ).$element.addClass( 'group-icon' )
@@ -47,7 +56,7 @@ OOJSPlus.ui.widget.GroupWidget.prototype.render = function () {
 			$( '<span>' ).addClass( 'group-name' ).text( this.group.group_name )
 		);
 	}
-	this.$element.append( this.$nameBox );
+	$container.append( this.$nameBox );
 	this.emit( 'loaded' );
 };
 
