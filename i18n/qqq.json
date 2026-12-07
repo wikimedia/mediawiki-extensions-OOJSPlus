@@ -124,6 +124,7 @@
 	"oojsplus-data-grid-filter-number-operator-lt-label": "Label for number comparison type",
 	"oojsplus-data-grid-toolbar-show-widgets-label": "Label for checkbox widget to select visible columns",
 	"oojsplus-group-widget-type-label": "Type label shown by GroupWidget",
+	"oojsplus-group-widget-link-title": "Tooltip of the link shown by GroupWidget, leading to the list of users in the group\n\nParameters:\n* $1 - display name of the group",
 	"oojsplus-usergroupmultiselect-group-tag-type-group": "Label indicating that selected option is a group",
 	"oojsplus-usergroupmultiselect-user-section-label": "Dropdown group label",
 	"oojsplus-usergroupmultiselect-group-section-label": "Dropdown group label",
