@@ -56,5 +56,6 @@
 	"oojsplus-data-grid-sort-direction-none": "Stolpec $1 ni razvrščen",
 	"oojsplus-data-grid-sort-direction-desc": "Stolpec $1 je razvrščen v padajočem vrstnem redu",
 	"oojsplus-data-grid-sort-direction-asc": "Stolpec $1 je razvrščen v naraščajočem vrstnem redu",
-	"oojsplus-data-grid-filter-close": "Zapri"
+	"oojsplus-data-grid-filter-close": "Zapri",
+	"oojsplus-toolbar-edit": "Uredi"
 }
