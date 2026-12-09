@@ -7,9 +7,16 @@
  *  prefix: '', // Prefix to add to the query (default: ''). Can be used to limit the search to eg. subpages of particular page
  *  contentModels: [ 'wikitext', 'css' ] // Limit search to only pages with these content models
  * } );
+ * widget.setValueFromData( [
+ *  {
+ *   data: { prefixed: 'Hauptseite' }, // this is minimal set, add more if needing to retrieve that info later
+ *   label: 'Hauptseite'
+ *  }
+ * ] );
  *
  * Limitations:
- * - cannot set value manually, only though picker itself (setValue will not work)
+ * - default setValue behavior from MenuTagMultiselectWidget is not suitable for title objects
+ * - use setValueFromData() for programmatic value assignment
  *
  * @param {Object} config
  * @constructor
@@ -55,7 +62,57 @@ OO.inheritClass( OOJSPlus.ui.widget.TitleMultiselectWidget, OO.ui.MenuTagMultise
 OO.mixinClass( OOJSPlus.ui.widget.TitleMultiselectWidget, OO.ui.mixin.PendingElement );
 OO.mixinClass( OOJSPlus.ui.widget.TitleMultiselectWidget, OOJSPlus.ui.mixin.TitleQuery );
 
+OOJSPlus.ui.widget.TitleMultiselectWidget.prototype.setValueFromData = function ( value ) {
+	if ( value === null || typeof value === 'undefined' ) {
+		this.clearItems();
+		this.emit( 'change', this.getValue() );
+		return this;
+	}
+
+	const input = Array.isArray( value ) ? value : [ value ];
+	this.clearItems();
+	const originalAllowArbitrary = this.allowArbitrary;
+	this.allowArbitrary = true;
+
+	for ( let i = 0; i < input.length; i++ ) {
+		let data = input[ i ];
+		let label = '';
+
+		if ( typeof input[ i ] === 'string' ) {
+			data = { prefixed: input[ i ] };
+			label = input[ i ];
+		} else if ( input[ i ] && typeof input[ i ] === 'object' ) {
+			if ( Object.prototype.hasOwnProperty.call( input[ i ], 'data' ) ) {
+				data = input[ i ].data;
+			}
+			if ( Object.prototype.hasOwnProperty.call( input[ i ], 'label' ) ) {
+				label = input[ i ].label;
+			}
+		}
+
+		if ( !label && data && typeof data === 'object' ) {
+			label = data.prefixed || data.base_title || '';
+		}
+		if ( !label && typeof data === 'string' ) {
+			label = data;
+		}
+		if ( !label ) {
+			continue;
+		}
+
+		this.addTag( data, label );
+	}
+	this.allowArbitrary = originalAllowArbitrary;
+
+	this.emit( 'change', this.getValue() );
+	return this;
+};
+
 OOJSPlus.ui.widget.TitleMultiselectWidget.prototype.getValue = function () {
+	return this.getValuesByKey( 'prefixed' );
+};
+
+OOJSPlus.ui.widget.TitleMultiselectWidget.prototype.getValuesByKey = function ( key ) {
 	const titles = OOJSPlus.ui.widget.TitleMultiselectWidget.parent.prototype.getValue.call( this );
 	if ( !titles ) {
 		return [];
@@ -65,7 +122,7 @@ OOJSPlus.ui.widget.TitleMultiselectWidget.prototype.getValue = function () {
 		if ( typeof titles[ i ] === 'string' ) {
 			selected.push( titles[ i ] );
 		} else {
-			selected.push( titles[ i ].prefixed );
+			selected.push( titles[ i ][ key ] );
 		}
 	}
 	return selected;
