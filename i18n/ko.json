@@ -71,7 +71,6 @@
 	"oojsplus-data-grid-filter-update-active-filter": "$1개 {{PLURAL:$1|필터}} 적용됨: $2",
 	"oojsplus-data-grid-filter-update-results": "$1개 {{PLURAL:$1|결과}} 찾음",
 	"oojsplus-data-grid-filter-update-no-filter": "적용된 테이블 필터 없음",
-	"oojsplus-data-grid-toolbar-settings-aria-label": "설정",
 	"oojsplus-data-grid-filter-title": "$1로 필터링",
 	"oojsplus-data-grid-filter-list-with-value": "필터 $1, 값 $2",
 	"oojsplus-data-grid-sort-direction-none": "$1열이 정렬되지 않았습니다",

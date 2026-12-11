@@ -69,7 +69,6 @@
 	"oojsplus-data-grid-filter-update-active-filter": "{{PLURAL:$1|Aplicouse un filtro|Aplicáronse $1 filtros}}: $2",
 	"oojsplus-data-grid-filter-update-results": "{{PLURAL:$1|Atopouse un resultado|Atopáronse $1 resultados}}",
 	"oojsplus-data-grid-filter-update-no-filter": "Non se aplicou ningún filtro de táboa",
-	"oojsplus-data-grid-toolbar-settings-aria-label": "Axustes",
 	"oojsplus-data-grid-filter-title": "Filtro «$1»",
 	"oojsplus-data-grid-filter-list-with-value": "Filtro «$1» co valor «$2»",
 	"oojsplus-data-grid-sort-direction-none": "A columna «$1» non está ordenada",

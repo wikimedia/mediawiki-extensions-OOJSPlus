@@ -66,7 +66,6 @@
 	"oojsplus-data-grid-filter-update-active-filter": "$1 {{PLURAL:$1|filter}} tillämpat: $2",
 	"oojsplus-data-grid-filter-update-results": "$1 {{PLURAL:$1|resultat}} hittades",
 	"oojsplus-data-grid-filter-update-no-filter": "Inget tabellfilter tillämpat",
-	"oojsplus-data-grid-toolbar-settings-aria-label": "Inställningar",
 	"oojsplus-data-grid-filter-title": "Filtrera efter $1",
 	"oojsplus-data-grid-filter-list-with-value": "Filtrera $1 med värdet $2",
 	"oojsplus-data-grid-sort-direction-none": "Kolumn $1 är inte sorterad",

@@ -79,7 +79,6 @@
 	"oojsplus-data-grid-filter-update-active-filter": "$1 filtre{{PLURAL:$1||s}} appliqué{{PLURAL:$1||s}} : $2",
 	"oojsplus-data-grid-filter-update-results": "$1 {{PLURAL:$1|résultat|résultats}} {{PLURAL:$1|trouvé|trouvés}}",
 	"oojsplus-data-grid-filter-update-no-filter": "Aucun filtre de table appliqué",
-	"oojsplus-data-grid-toolbar-settings-aria-label": "Paramètres",
 	"oojsplus-data-grid-filter-title": "Filtre $1",
 	"oojsplus-data-grid-filter-list-with-value": "Filtre $1 avec la valeur $2",
 	"oojsplus-data-grid-sort-direction-none": "Colonne $1 non triée",

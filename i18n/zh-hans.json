@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"A Chinese Wikipedian",
+			"DVXG",
 			"GuoPC",
 			"LittlePaw365",
 			"Looong",
@@ -78,7 +79,7 @@
 	"oojsplus-data-grid-filter-update-active-filter": "应用$1{{PLURAL:$1|个筛选}}：$2",
 	"oojsplus-data-grid-filter-update-results": "找到$1{{PLURAL:$1|个结果}}",
 	"oojsplus-data-grid-filter-update-no-filter": "未应用表格筛选",
-	"oojsplus-data-grid-toolbar-settings-aria-label": "设置",
+	"oojsplus-data-grid-toolbar-column-visibility-label": "显示或隐藏表格列",
 	"oojsplus-data-grid-filter-title": "按$1筛选",
 	"oojsplus-data-grid-filter-list-with-value": "筛选值为$2的条件$1",
 	"oojsplus-data-grid-sort-direction-none": "$1列未排序",
@@ -128,6 +129,7 @@
 	"oojsplus-data-grid-filter-number-operator-lt-label": "小于",
 	"oojsplus-data-grid-toolbar-show-widgets-label": "显示列",
 	"oojsplus-group-widget-type-label": "组",
+	"oojsplus-group-widget-link-title": "列出组“$1”中的用户",
 	"oojsplus-usergroupmultiselect-group-tag-type-group": "组",
 	"oojsplus-usergroupmultiselect-user-section-label": "用户",
 	"oojsplus-usergroupmultiselect-group-section-label": "组",
