@@ -139,5 +139,7 @@
 	"oojsplus-data-grid-column-boolean-checked-aria-label": "Yes",
 	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "No",
 	"oojsplus-date-input-placeholder": "No date selected",
-	"oojsplus-data-grid-filter-close": "Close"
+	"oojsplus-data-grid-filter-close": "Close",
+	"oojsplus-data-grid-toolbar-column-visibility-label": "Show or hide table columns",
+	"oojsplus-group-widget-link-title": "List users in group \"$1\""
 }

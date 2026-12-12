@@ -144,5 +144,7 @@
 	"oojsplus-data-grid-column-boolean-checked-aria-label": "Aria-label for boolean column for value true",
 	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "Aria-label for boolean column for value false",
 	"oojsplus-date-input-placeholder": "Placeholder shown in an empty date input field",
-	"oojsplus-data-grid-filter-close": "Title for the button that removes a filter from the active filters\n{{Identical|Close}}"
+	"oojsplus-data-grid-filter-close": "Title for the button that removes a filter from the active filters\n{{Identical|Close}}",
+	"oojsplus-data-grid-toolbar-column-visibility-label": "Invisible label for the button in grid toolbar that opens the popup to show or hide table columns",
+	"oojsplus-group-widget-link-title": "Tooltip of the link shown by GroupWidget, leading to the list of users in the group\n\nParameters:\n* $1 - display name of the group"
 }

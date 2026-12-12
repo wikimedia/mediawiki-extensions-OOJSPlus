@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"A Chinese Wikipedian",
+			"DVXG",
 			"GuoPC",
 			"LittlePaw365",
 			"Looong",
@@ -147,5 +148,7 @@
 	"oojsplus-data-grid-column-boolean-checked-aria-label": "是",
 	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "否",
 	"oojsplus-date-input-placeholder": "未选择日期",
-	"oojsplus-data-grid-filter-close": "关闭"
+	"oojsplus-data-grid-filter-close": "关闭",
+	"oojsplus-data-grid-toolbar-column-visibility-label": "显示或隐藏表格列",
+	"oojsplus-group-widget-link-title": "列出组“$1”中的用户"
 }
