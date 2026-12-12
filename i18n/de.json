@@ -149,5 +149,7 @@
 	"oojsplus-data-gridwidget-header-checkbox-title": "Alle Zeilen auf dieser Seite auswählen/abwählen",
 	"oojsplus-data-grid-column-boolean-checked-aria-label": "Ja",
 	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "Nein",
-	"oojsplus-date-input-placeholder": "Kein Datum ausgewählt"
+	"oojsplus-date-input-placeholder": "Kein Datum ausgewählt",
+	"oojsplus-data-grid-toolbar-column-visibility-label": "Tabellenspalten ein- oder ausblenden",
+	"oojsplus-group-widget-link-title": "Benutzer der Gruppe „$1“ auflisten"
 }
