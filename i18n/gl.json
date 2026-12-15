@@ -138,5 +138,7 @@
 	"oojsplus-data-grid-column-boolean-checked-aria-label": "Si",
 	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "Non",
 	"oojsplus-date-input-placeholder": "Non se seleccionou ningunha data",
-	"oojsplus-data-grid-filter-close": "Pechar"
+	"oojsplus-data-grid-filter-close": "Pechar",
+	"oojsplus-data-grid-toolbar-column-visibility-label": "Mostrar ou agochar columnas da táboa",
+	"oojsplus-group-widget-link-title": "Listar os usuarios do grupo «$1»"
 }
