@@ -48,7 +48,6 @@
 	"oojsplus-data-grid-filter-update-active-filter": "$1 {{PLURAL:$1|филтер је примењен|филтера је примењено}}: $2",
 	"oojsplus-data-grid-filter-update-results": "$1 {{PLURAL:$1|резултат је пронађен|резултата је пронађено}}",
 	"oojsplus-data-grid-filter-update-no-filter": "Није примењен филтер за табелу",
-	"oojsplus-data-grid-toolbar-settings-aria-label": "Подешавања",
 	"oojsplus-data-grid-filter-title": "Филтер $1",
 	"oojsplus-data-grid-filter-list-with-value": "Филтер $1 са вредношћу $2",
 	"oojsplus-data-grid-sort-direction-none": "Колона $1 није сортирана",

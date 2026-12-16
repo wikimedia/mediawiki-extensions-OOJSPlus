@@ -52,10 +52,10 @@
 	"oojsplus-data-grid-toolbar-settings-columns-label": "Stolpci",
 	"oojsplus-data-grid-grouper-no-group": "(ni skupine)",
 	"oojsplus-data-grid-selection-column-label": "Izberite",
+	"oojsplus-data-grid-toolbar-column-visibility-label": "Prikaži ali skrij stolpce tabele",
 	"oojsplus-data-grid-sort-direction-none": "Stolpec $1 ni razvrščen",
 	"oojsplus-data-grid-sort-direction-desc": "Stolpec $1 je razvrščen v padajočem vrstnem redu",
 	"oojsplus-data-grid-sort-direction-asc": "Stolpec $1 je razvrščen v naraščajočem vrstnem redu",
 	"oojsplus-toolbar-edit": "Uredi",
-	"oojsplus-data-grid-toolbar-column-visibility-label": "Prikaži ali skrij stolpce tabele",
 	"oojsplus-group-widget-link-title": "Navedba uporabnikov v skupini »$1«"
 }
