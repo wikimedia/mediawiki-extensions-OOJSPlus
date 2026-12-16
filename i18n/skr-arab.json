@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"oojsplus-color-picker-color-blue": "نیلا",
@@ -9,6 +10,7 @@
 	"oojsplus-color-picker-color-green": "ساوا",
 	"oojsplus-color-picker-color-yellow": "پیلا",
 	"oojsplus-data-tree-item-remove-label": "ہٹاؤ",
+	"apihelp-query+allgroups-param-contains": "اوہ سارے ورتکار گروہ ڳولو جنہاں وچ ایہ قدر ہووے۔",
 	"oojsplus-data-grid-filter-clear": "صاف",
 	"oojsplus-data-paginator-next": "اڳلا ورقہ",
 	"oojsplus-data-paginator-previous": "پچھلا ورقہ",
