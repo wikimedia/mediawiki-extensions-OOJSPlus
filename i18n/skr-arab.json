@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"oojsplus-color-picker-color-blue": "نیلا",
@@ -38,5 +39,6 @@
 	"oojsplus-usergroupmultiselect-group-tag-type-group": "گروپ",
 	"oojsplus-widget-filterbar-search-placeholder-label": "لبھو",
 	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "کو",
-	"oojsplus-data-grid-column-boolean-checked-aria-label": "جیا"
+	"oojsplus-data-grid-column-boolean-checked-aria-label": "جیا",
+	"apihelp-query+allgroups-param-contains": "اوہ سارے ورتکار گروہ ڳولو جنہاں وچ ایہ قدر ہووے۔"
 }
