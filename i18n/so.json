@@ -17,5 +17,6 @@
 	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "Maya",
 	"oojsplus-date-input-placeholder": "Taariikh lama dooran",
 	"oojsplus-data-grid-toolbar-column-visibility-label": "Muuji ama qari tiirarka jadwalka",
-	"oojsplus-group-widget-link-title": "Liiska isticmaalayaasha ku jira kooxda \"$1\""
+	"oojsplus-group-widget-link-title": "Liiska isticmaalayaasha ku jira kooxda \"$1\"",
+	"oojsplus-data-grid-no-results": "Ma jiraan wax gelitaanno ah"
 }
