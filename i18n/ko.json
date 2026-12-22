@@ -43,6 +43,7 @@
 	"oojsplus-dialog-action-cancel": "취소",
 	"oojsplus-data-grid-widget-popup-title": "더 많은 항목",
 	"oojsplus-data-grid-filter-label": "필터",
+	"oojsplus-data-grid-filter-close": "닫기",
 	"oojsplus-data-grid-filter-clear": "지우기",
 	"oojsplus-data-paginator-aria-label": "쪽 번호 매기기",
 	"oojsplus-data-paginator-next": "다음 페이지",
@@ -72,6 +73,7 @@
 	"oojsplus-data-grid-filter-update-active-filter": "$1개 {{PLURAL:$1|필터}} 적용됨: $2",
 	"oojsplus-data-grid-filter-update-results": "$1개 {{PLURAL:$1|결과}} 찾음",
 	"oojsplus-data-grid-filter-update-no-filter": "적용된 테이블 필터 없음",
+	"oojsplus-data-grid-toolbar-column-visibility-label": "테이블 열을 표시하거나 숨기기",
 	"oojsplus-data-grid-filter-title": "$1로 필터링",
 	"oojsplus-data-grid-filter-list-with-value": "필터 $1, 값 $2",
 	"oojsplus-data-grid-sort-direction-none": "$1열이 정렬되지 않았습니다",
@@ -121,6 +123,7 @@
 	"oojsplus-data-grid-filter-number-operator-lt-label": "더 작음",
 	"oojsplus-data-grid-toolbar-show-widgets-label": "열 표시",
 	"oojsplus-group-widget-type-label": "그룹",
+	"oojsplus-group-widget-link-title": "그룹 \"$1\"에 속한 사용자 목록을 나열",
 	"oojsplus-usergroupmultiselect-group-tag-type-group": "그룹",
 	"oojsplus-usergroupmultiselect-user-section-label": "사용자",
 	"oojsplus-usergroupmultiselect-group-section-label": "그룹",
@@ -137,5 +140,8 @@
 	"oojsplus-data-grid-toolbar-page-size-custom": "{{PLURAL:$1|$1개 행}}",
 	"oojsplus-data-tree-item-more-actions-title": "더 많은 작업",
 	"oojsplus-data-tree-item-more-actions-label": "항목 $1에 대한 더 많은 작업",
-	"oojsplus-data-gridwidget-header-checkbox-title": "이 문서의 모든 행을 선택/선택 해제"
+	"oojsplus-data-gridwidget-header-checkbox-title": "이 문서의 모든 행을 선택/선택 해제",
+	"oojsplus-data-grid-column-boolean-checked-aria-label": "예",
+	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "아니오",
+	"oojsplus-date-input-placeholder": "선택된 날짜 없음"
 }
