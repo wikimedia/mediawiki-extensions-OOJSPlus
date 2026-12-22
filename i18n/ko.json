@@ -3,6 +3,7 @@
 		"authors": [
 			"Bisang",
 			"Tensama0415",
+			"YeBoy371",
 			"Ykhwong",
 			"解浪"
 		]
@@ -92,7 +93,7 @@
 	"oojsplus-data-grid-filter-date-on": "날짜",
 	"oojsplus-data-grid-filter-date-after": "이후",
 	"oojsplus-data-grid-filter-date-before": "이전",
-	"oojsplus-data-grid-no-results": "아직 항목이 없습니다",
+	"oojsplus-data-grid-no-results": "항목이 없습니다",
 	"oojsplus-data-navigation-tree-expander-label": "하위 문서",
 	"oojsplus-data-tree-expander-label": "하위 메뉴",
 	"oojsplus-dialog-action-back": "뒤로",
