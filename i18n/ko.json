@@ -137,5 +137,11 @@
 	"oojsplus-data-grid-toolbar-page-size-custom": "{{PLURAL:$1|$1개 행}}",
 	"oojsplus-data-tree-item-more-actions-title": "더 많은 작업",
 	"oojsplus-data-tree-item-more-actions-label": "항목 $1에 대한 더 많은 작업",
-	"oojsplus-data-gridwidget-header-checkbox-title": "이 문서의 모든 행을 선택/선택 해제"
+	"oojsplus-data-gridwidget-header-checkbox-title": "이 문서의 모든 행을 선택/선택 해제",
+	"oojsplus-data-grid-filter-close": "닫기",
+	"oojsplus-data-grid-toolbar-column-visibility-label": "테이블 열을 표시하거나 숨기기",
+	"oojsplus-group-widget-link-title": "그룹 \"$1\"에 속한 사용자 목록을 나열",
+	"oojsplus-data-grid-column-boolean-checked-aria-label": "예",
+	"oojsplus-data-grid-column-boolean-unchecked-aria-label": "아니오",
+	"oojsplus-date-input-placeholder": "선택된 날짜 없음"
 }
