@@ -31,6 +31,7 @@
 	"apihelp-query+allgroups-param-prop": "گھنݨ آلیاں خاصیتاں",
 	"apihelp-query+allgroups-paramvalue-prop-additional": "ودھ گروپ ہے",
 	"apihelp-query+allgroups-paramvalue-prop-displaytext": "گروپ دا ݙکھاوݨ آلا متن",
+	"apihelp-query+allgroups-example": "\"s\" نال شروع تھیوݨ والے گروپ لسٹ کرو",
 	"apihelp-query+allcategories-param-contains": "اوہ سارے کیٹیگری عنوان ڳولو جیہناں وچ ایہ قدر ہووے۔",
 	"oojsplus-dialog-action-done": "مکمل",
 	"oojsplus-dialog-action-delete": "مٹاوو",
